@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Mode Calculator</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="calculator">
+      <!-- Header & Toggle Button -->
+      <div class="calculator-header">
+        <h2 id="calc-title">Standard Calculator</h2>
+        <button id="toggle-btn" onclick="toggleMode()">
+          Switch to Quadratic
+        </button>
+      </div>
+
+      <!-- Mode 1: Standard & Trigonometry Screen -->
+      <div id="standard-screen" class="screen-container">
+        <input type="text" id="display" placeholder="0" readonly />
+      </div>
+
+      <!-- Mode 2: Quadratic Equation Screen (Hidden by default) -->
+      <div id="quadratic-screen" class="screen-container hidden">
+        <p class="quad-formula">ax² + bx + c = 0</p>
+        <div class="quad-inputs">
+          <input type="number" id="quad-a" placeholder="a" />
+          <input type="number" id="quad-b" placeholder="b" />
+          <input type="number" id="quad-c" placeholder="c" />
+        </div>
+        <div id="quad-result" class="quad-result-display">
+          Enter a, b, and c
+        </div>
+      </div>
+
+      <!-- Keypad for Standard Mode -->
+      <div id="standard-keypad" class="keypad">
+        <!-- Row 1 -->
+        <button class="btn func" onclick="appendTrig('sin')">sin</button>
+        <button class="btn func" onclick="appendTrig('cos')">cos</button>
+        <button class="btn func" onclick="appendTrig('tan')">tan</button>
+        <button class="btn danger" onclick="clearScreen()">C</button>
+
+        <!-- Row 2 -->
+        <button class="btn" onclick="appendNumber('7')">7</button>
+        <button class="btn" onclick="appendNumber('8')">8</button>
+        <button class="btn" onclick="appendNumber('9')">9</button>
+        <button class="btn op" onclick="appendOperator('/')">/</button>
+
+        <!-- Row 3 -->
+        <button class="btn" onclick="appendNumber('4')">4</button>
+        <button class="btn" onclick="appendNumber('5')">5</button>
+        <button class="btn" onclick="appendNumber('6')">6</button>
+        <button class="btn op" onclick="appendOperator('*')">*</button>
+
+        <!-- Row 4 -->
+        <button class="btn" onclick="appendNumber('1')">1</button>
+        <button class="btn" onclick="appendNumber('2')">2</button>
+        <button class="btn" onclick="appendNumber('3')">3</button>
+        <button class="btn op" onclick="appendOperator('-')">-</button>
+
+        <!-- Row 5 -->
+        <button class="btn" onclick="appendNumber('0')">0</button>
+        <button class="btn" onclick="appendNumber('.')">.</button>
+        <button class="btn op" onclick="appendOperator('+')">+</button>
+        <button class="btn action" onclick="solve()">=</button>
+      </div>
+
+      <!-- Keypad for Quadratic Mode -->
+      <div id="quadratic-keypad" class="keypad hidden">
+        <button class="btn danger quad-clear-btn" onclick="clearQuadratic()">
+          Clear Inputs
+        </button>
+        <button class="btn action quad-solve-btn" onclick="solve()">
+          Solve Quadratic
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f4f7f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.calculator {
+  background-color: #22252d;
+  width: 360px;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.calculator-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.calculator-header h2 {
+  color: #ffffff;
+  font-size: 16px;
+}
+
+#toggle-btn {
+  background-color: #29a8ab;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.2s;
+}
+
+#toggle-btn:hover {
+  background-color: #21888a;
+}
+
+/* Screens */
+.screen-container {
+  margin-bottom: 20px;
+}
+
+#display {
+  width: 100%;
+  height: 60px;
+  background-color: #292d36;
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 24px;
+  text-align: right;
+  padding: 0 15px;
+  outline: none;
+}
+
+/* Quadratic Screen Styling */
+.quad-formula {
+  color: #888;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.quad-inputs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.quad-inputs input {
+  width: 33%;
+  height: 45px;
+  background-color: #292d36;
+  border: 1px solid #3a3f4d;
+  border-radius: 8px;
+  color: #fff;
+  text-align: center;
+  font-size: 18px;
+  outline: none;
+}
+
+.quad-result-display {
+  background-color: #292d36;
+  color: #29a8ab;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 15px;
+  min-height: 45px;
+}
+
+/* Keypad Layout */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn {
+  height: 50px;
+  border-radius: 10px;
+  border: none;
+  background-color: #272b33;
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.btn:hover {
+  background-color: #323741;
+}
+
+.btn.op {
+  color: #eb6666;
+}
+.btn.func {
+  color: #29a8ab;
+  font-size: 16px;
+}
+.btn.danger {
+  color: #ff5555;
+}
+.btn.action {
+  background-color: #29a8ab;
+  color: #fff;
+}
+
+.btn.action:hover {
+  background-color: #21888a;
+}
+
+/* Utility Classes */
+.hidden {
+  display: none !important;
+}
+
+.quad-clear-btn {
+  grid-column: span 2;
+}
+.quad-solve-btn {
+  grid-column: span 2;
+}
